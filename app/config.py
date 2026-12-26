@@ -21,6 +21,9 @@ class Config:
     # hits our endpoint on a timer — this secret stops randoms from
     # triggering it themselves).
     CRON_SECRET                     = os.getenv("CRON_SECRET")
+    VAPID_PUBLIC_KEY                = os.getenv("VAPID_PUBLIC_KEY")
+    VAPID_PRIVATE_KEY               = os.getenv("VAPID_PRIVATE_KEY")
+    VAPID_SUBJECT                   = os.getenv("VAPID_SUBJECT", "mailto:hello@ledger-invoice.app")
     # FRONTEND_URL is the *primary* frontend — used when generating links
     # sent in emails/PDFs (there can only be one canonical link). If you're
     # running more than one frontend deployment (e.g. Netlify + Render)
