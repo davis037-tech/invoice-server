@@ -36,6 +36,7 @@ class Invoice(db.Model):
     status             = db.Column(SAEnum(InvoiceStatus), default=InvoiceStatus.DRAFT)
     public_token       = db.Column(db.String, unique=True, nullable=True)
     payment_url = db.Column(db.String, nullable=True)
+    vat_number         = db.Column(db.String(50), nullable=True)
     notes              = db.Column(db.Text, nullable=True)
     payment_proof_note      = db.Column(db.Text, nullable=True)
     payment_proof_image     = db.Column(db.Text, nullable=True)  # base64 data URI of a receipt photo
