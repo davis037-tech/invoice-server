@@ -87,6 +87,10 @@ class Invoice(db.Model):
           "last_viewed_at":     self.last_viewed_at.isoformat() if self.last_viewed_at else None,
           "view_count":         self.view_count,
           "pdf_downloaded_at":  self.pdf_downloaded_at.isoformat() if self.pdf_downloaded_at else None,
+          "late_fee_applied":    self.late_fee_applied,
+          "late_fee_amount":     float(self.late_fee_amount or 0),
+          "late_interest_amount": float(self.late_interest_amount or 0),
+          "reminder_stage":      self.reminder_stage,
           "created_at":         self.created_at.isoformat()
         }
       
