@@ -19,6 +19,7 @@ class Invoice(db.Model):
     tenant_id         = db.Column(db.String, ForeignKey("tenants.id"), nullable=False)
     client_id         = db.Column(db.String, ForeignKey("clients.id"), nullable=True)
     business_profile_id = db.Column(db.String, ForeignKey("business_profiles.id"), nullable=True)
+    template            = db.Column(db.String(32), default="clean", nullable=False)
     client_name        = db.Column(db.String, nullable=False)
     client_email       = db.Column(db.String, nullable=False)
     client_address     = db.Column(db.Text, nullable=True)
