@@ -32,3 +32,5 @@ from .password_reset_token import PasswordResetToken
 
 
 
+
+from .push_subscription import PushSubscription
