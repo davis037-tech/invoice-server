@@ -153,7 +153,7 @@ def update_invoice(invoice_id):
         invoice.total = total
 
     for key in ("client_name", "client_email", "client_address", "currency",
-                "payment_terms", "due_date", "notes"):
+                "payment_terms", "due_date", "notes", "template", "payment_url", "vat_number"):
         if key in loaded:
             setattr(invoice, key, loaded[key])
 
