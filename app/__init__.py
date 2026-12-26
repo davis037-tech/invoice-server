@@ -4,6 +4,7 @@ from .db_bootstrap import ensure_invoice_columns, ensure_tenant_and_user_columns
 from .routes.auth import auth_bp 
 from .routes.clients import clients_bp 
 from .routes.invoices import invoices_bp 
+from .routes.quotes import quotes_bp
 from .routes.billing import billing_bp  
 from .routes.public import public_bp
 from .routes.settings import settings_bp
@@ -29,6 +30,7 @@ def create_app():
     app.register_blueprint(auth_bp,    url_prefix="/v1/auth")
     app.register_blueprint(clients_bp,    url_prefix="/v1/clients")
     app.register_blueprint(invoices_bp,    url_prefix="/v1/invoices")
+    app.register_blueprint(quotes_bp,      url_prefix="/v1/quotes")
     app.register_blueprint(public_bp,     url_prefix="/v1/public")
     app.register_blueprint(billing_bp,     url_prefix="/v1/billing")
     app.register_blueprint(settings_bp,    url_prefix="/v1/settings")
