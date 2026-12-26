@@ -3,6 +3,7 @@ from .user import User
 from .client import Client 
 from .business_profile import BusinessProfile
 from .invoice import Invoice 
+from .quote import Quote
 from .settings import Settings 
 from .plan_limit import PlanLimit
 from .pdf_download import PdfDownload
