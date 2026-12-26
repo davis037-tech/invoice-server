@@ -31,6 +31,19 @@ def generate_invoice_pdf(invoice, supplier, public_url):
     the public invoice page. `supplier` is a dict with business_name /
     business_address. Returns raw PDF bytes ready to send as a response.
     """
+    theme = {
+        "clean": {"accent":"#222222","ink":"#171717","muted":"#6B7280","line":"#E5E7EB","panel":"#F7F7F5","title":"INVOICE"},
+        "photographer": {"accent":"#FFFFFF","ink":"#FFFFFF","muted":"#B9B9B9","line":"#3A3A3A","panel":"#202124","title":"PHOTO INVOICE"},
+        "designer": {"accent":"#8A6A32","ink":"#302A21","muted":"#817766","line":"#DED5C6","panel":"#F4EFE5","title":"DESIGN INVOICE"},
+        "beauty": {"accent":"#A06461","ink":"#352725","muted":"#8E7774","line":"#E6D4D1","panel":"#F8ECEA","title":"BEAUTY INVOICE"},
+        "trades": {"accent":"#245B88","ink":"#17324A","muted":"#60758A","line":"#C9D8E4","panel":"#EAF2F8","title":"INVOICE"},
+    }.get(getattr(invoice, "template", "clean"), None) or {"accent":"#222222","ink":"#171717","muted":"#6B7280","line":"#E5E7EB","panel":"#F7F7F5","title":"INVOICE"}
+    GOLD = colors.HexColor(theme["accent"])
+    INK = colors.HexColor(theme["ink"])
+    MUTED = colors.HexColor(theme["muted"])
+    LINE = colors.HexColor(theme["line"])
+    PANEL = colors.HexColor(theme["panel"])
+
     buf = BytesIO()
     doc = SimpleDocTemplate(
         buf, pagesize=A4,
@@ -54,7 +67,7 @@ def generate_invoice_pdf(invoice, supplier, public_url):
 
     elements = []
 
-    # Gold top bar
+    # Template accent bar
     bar = Table([[""]], colWidths=[A4[0]], rowHeights=[6])
     bar.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), GOLD)]))
     elements.append(bar)
@@ -62,7 +75,7 @@ def generate_invoice_pdf(invoice, supplier, public_url):
 
     # Header: left meta, right supplier/client — built with a 2-col table for alignment
     left_col = [
-        Paragraph("Invoice", h1),
+        Paragraph(theme["title"], h1),
         Spacer(1, 6),
         Paragraph("INVOICE", label_style), Paragraph(invoice.number, value_style),
         Spacer(1, 4),
