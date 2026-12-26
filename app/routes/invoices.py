@@ -189,6 +189,44 @@ def send_invoice(invoice_id):
     return jsonify({"data": invoice.to_dict()}), 200
 
 
+@invoices_bp.post("/<invoice_id>/late-fee")
+@require_auth
+@attach_tenant
+def apply_late_fee(invoice_id):
+    """Apply UK commercial late-payment compensation and a simple-interest estimate.
+    Compensation is £40/£70/£100 based on the unpaid principal. Interest uses
+    the current 12% statutory rate (8% + 4% Bank Rate) as an estimate; users
+    should verify the applicable rate for the period in question.
+    """
+    invoice = Invoice.query.filter_by(id=invoice_id, tenant_id=g.tenant.id).first()
+    if not invoice:
+        return jsonify({"error": "Invoice not found"}), 404
+    invoice = refresh_overdue_status(invoice)
+    if invoice.status.value != "OVERDUE":
+        return jsonify({"error": "Late fees can only be applied to overdue invoices."}), 400
+    if invoice.currency != "GBP":
+        return jsonify({"error": "UK statutory late-payment compensation is only calculated here for GBP invoices."}), 400
+    if invoice.late_fee_applied:
+        return jsonify({"error": "Late-payment compensation has already been applied."}), 400
+
+    principal = float(invoice.total)
+    if principal < 1000:
+        compensation = 40.0
+    elif principal < 10000:
+        compensation = 70.0
+    else:
+        compensation = 100.0
+
+    days_late = max(1, (datetime.utcnow().date() - invoice.due_date.date()).days) if invoice.due_date else 1
+    interest = round(principal * 0.12 * days_late / 365, 2)
+    invoice.late_fee_amount = compensation
+    invoice.late_interest_amount = interest
+    invoice.late_fee_applied = True
+    invoice.total = round(principal + compensation + interest, 2)
+    db.session.commit()
+    return jsonify({"data": invoice.to_dict()}), 200
+
+
 @invoices_bp.delete("/<invoice_id>")
 @require_auth
 @attach_tenant
