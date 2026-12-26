@@ -22,6 +22,13 @@ NEW_INVOICE_COLUMNS = {
     "view_count": "INTEGER DEFAULT 0 NOT NULL",
     "pdf_downloaded_at": "TIMESTAMP",
     "business_profile_id": "VARCHAR",
+    "template": "VARCHAR(32) DEFAULT 'clean' NOT NULL",
+    "payment_url": "TEXT",
+    "vat_number": "VARCHAR(50)",
+    "late_fee_applied": "BOOLEAN DEFAULT FALSE NOT NULL",
+    "late_fee_amount": "NUMERIC(10,2) DEFAULT 0",
+    "late_interest_amount": "NUMERIC(10,2) DEFAULT 0",
+    "reminder_stage": "INTEGER DEFAULT 0 NOT NULL",
 }
 
 NEW_TENANT_COLUMNS = {
