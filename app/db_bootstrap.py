@@ -126,3 +126,12 @@ def ensure_pdf_tables_seeded(app, db):
             db.session.commit()
         except Exception as e:
             app.logger.error(f"ensure_pdf_tables_seeded failed: {e}")
+
+
+def ensure_push_tables(app, db):
+    from .models import PushSubscription
+    with app.app_context():
+        try:
+            db.create_all()
+        except Exception as e:
+            app.logger.error(f"ensure_push_tables failed: {e}")
