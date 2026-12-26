@@ -19,6 +19,9 @@ class InvoiceSchema(Schema):
     due_date       = fields.DateTime(load_default=None)
     notes          = fields.Str(load_default=None)
     business_profile_id = fields.Str(load_default=None)
+    template        = fields.Str(load_default="clean", validate=validate.OneOf(["clean", "photographer", "designer", "beauty", "trades"]))
+    payment_url     = fields.Url(load_default=None, allow_none=True)
+    vat_number      = fields.Str(load_default=None, allow_none=True, validate=validate.Length(max=50))
 
 
 # Cap the base64 receipt image at ~3.5MB of encoded text, which covers a
