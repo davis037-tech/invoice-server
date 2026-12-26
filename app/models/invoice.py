@@ -46,6 +46,10 @@ class Invoice(db.Model):
     last_viewed_at     = db.Column(db.DateTime, nullable=True)
     view_count         = db.Column(db.Integer, default=0, nullable=False)
     pdf_downloaded_at  = db.Column(db.DateTime, nullable=True)
+    late_fee_applied    = db.Column(db.Boolean, default=False, nullable=False)
+    late_fee_amount     = db.Column(Numeric(10,2), default=0)
+    late_interest_amount = db.Column(Numeric(10,2), default=0)
+    reminder_stage      = db.Column(db.Integer, default=0, nullable=False)
     created_at         = db.Column(db.DateTime, server_default=db.func.now())
     
     def to_dict(self):
