@@ -32,12 +32,12 @@ def generate_invoice_pdf(invoice, supplier, public_url):
     business_address. Returns raw PDF bytes ready to send as a response.
     """
     theme = {
-        "clean": {"accent":"#222222","ink":"#171717","muted":"#6B7280","line":"#E5E7EB","panel":"#F7F7F5","title":"INVOICE"},
-        "photographer": {"accent":"#FFFFFF","ink":"#FFFFFF","muted":"#B9B9B9","line":"#3A3A3A","panel":"#202124","title":"PHOTO INVOICE"},
-        "designer": {"accent":"#8A6A32","ink":"#302A21","muted":"#817766","line":"#DED5C6","panel":"#F4EFE5","title":"DESIGN INVOICE"},
-        "beauty": {"accent":"#A06461","ink":"#352725","muted":"#8E7774","line":"#E6D4D1","panel":"#F8ECEA","title":"BEAUTY INVOICE"},
-        "trades": {"accent":"#245B88","ink":"#17324A","muted":"#60758A","line":"#C9D8E4","panel":"#EAF2F8","title":"INVOICE"},
-    }.get(getattr(invoice, "template", "clean"), None) or {"accent":"#222222","ink":"#171717","muted":"#6B7280","line":"#E5E7EB","panel":"#F7F7F5","title":"INVOICE"}
+        "clean": {"accent":"#222222","ink":"#171717","muted":"#6B7280","line":"#E5E7EB","panel":"#F7F7F5","title":"INVOICE","page":"#FFFFFF"},
+        "photographer": {"accent":"#D9B36C","ink":"#F7F4EE","muted":"#B9B5AC","line":"#3C3B39","panel":"#292826","title":"PHOTO INVOICE","page":"#171716"},
+        "designer": {"accent":"#9A6338","ink":"#30261F","muted":"#786A5D","line":"#DED1C1","panel":"#F1E5D6","title":"DESIGN INVOICE","page":"#F4EEE6"},
+        "beauty": {"accent":"#B56E78","ink":"#402A2D","muted":"#8F7075","line":"#E7CDD2","panel":"#FAEDEF","title":"BEAUTY INVOICE","page":"#FFF9FA"},
+        "trades": {"accent":"#1769AA","ink":"#17324A","muted":"#60758A","line":"#C7D9E8","panel":"#E8F2FA","title":"INVOICE","page":"#F4FAFE"},
+    }.get(getattr(invoice, "template", "clean"), None) or {"accent":"#222222","ink":"#171717","muted":"#6B7280","line":"#E5E7EB","panel":"#F7F7F5","title":"INVOICE","page":"#FFFFFF"}
     GOLD = colors.HexColor(theme["accent"])
     INK = colors.HexColor(theme["ink"])
     MUTED = colors.HexColor(theme["muted"])
@@ -68,10 +68,10 @@ def generate_invoice_pdf(invoice, supplier, public_url):
     elements = []
 
     # Template accent bar
-    bar = Table([[""]], colWidths=[A4[0]], rowHeights=[6])
+    bar = Table([[""]], colWidths=[A4[0]], rowHeights=[8])
     bar.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), GOLD)]))
     elements.append(bar)
-    elements.append(Spacer(1, 22 * mm - 6))
+    elements.append(Spacer(1, 12 * mm))
 
     # Header: left meta, right supplier/client — built with a 2-col table for alignment
     left_col = [
@@ -158,7 +158,8 @@ def generate_invoice_pdf(invoice, supplier, public_url):
         hAlign="CENTER",
     )
     items_table.setStyle(TableStyle([
-        ("LINEBELOW", (0, 0), (-1, 0), 1.2, GOLD),
+        ("BACKGROUND", (0, 0), (-1, 0), PANEL),
+        ("LINEBELOW", (0, 0), (-1, 0), 1.4, GOLD),
         ("LINEBELOW", (0, 1), (-1, -2), 0.5, LINE),
         ("TOPPADDING", (0, 0), (-1, -1), 8),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
@@ -220,6 +221,8 @@ def generate_invoice_pdf(invoice, supplier, public_url):
 
     def _footer(canvas, doc_):
         canvas.saveState()
+        canvas.setFillColor(colors.HexColor(theme["page"]))
+        canvas.rect(0, 0, A4[0], A4[1], fill=1, stroke=0)
         canvas.setFillColor(PANEL)
         canvas.rect(0, 0, A4[0], 24 * mm, fill=1, stroke=0)
         canvas.setFillColor(INK)
